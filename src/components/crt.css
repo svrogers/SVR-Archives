@@ -5,6 +5,24 @@
   --screen-height: 64%;
   --screen-padding: 10px 10px 0 40px;
   --screen-margin: 0 0 15px 0;
+  font:
+    18px/145% ui-monospace,
+    Consolas,
+    monospace;
+  /* letter-spacing: 0.18px; */
+  color-scheme: dark;
+  color: white;
+  /* background: rgb(119, 108, 185); */
+  margin: 0 auto;
+  text-align: center;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  color-scheme: dark;
+  background: black;
+  color: white;
+  overflow: hidden;
 }
 
 /* h1 {
@@ -36,12 +54,24 @@
 .screen-content {
   position: absolute;
   inset: 0;
-  overflow-y: auto;
-  overflow-x: hidden;
+  /* overflow-y: auto; */
+  /* overflow-x: hidden; */
   padding: var(--screen-padding);
   margin: var(--screen-margin);
   /* background-image: url("./assets/nightSkyCity.jpg");
   background-size: cover; */
+}
+
+/* Used when the screen shows an iframe: fill the whole screen, no padding. */
+.screen-content.flush {
+  padding: 0;
+  margin: 0;
+  overflow: hidden;
+}
+
+/* Power button: blank the screen when the TV is off. */
+.screen-content.off {
+  visibility: hidden;
 }
 
 .is-on {
@@ -158,11 +188,11 @@
   from {
     text-shadow:
       1px 0 0 #ea36af,
-      -2px 0 0 #75fa69;
+      -1.5px 0 0 #75fa69;
   }
   to {
     text-shadow:
-      2px 0.5px 2px #ea36af,
+      1.5px 0.5px 2px #ea36af,
       -1px -0.5px 2px #75fa69;
   }
 }
@@ -170,24 +200,24 @@
 /*CURSOR STYLES */
 .tv-stage {
   cursor:
-    url("./journal/my-journal/src/assets/Cursors/Normal Select.cur"), default;
+    url("../assets/Cursors/Normal Select.cur"), default;
 }
 
 .tv-stage a,
 .tv-stage button,
 .tv-stage [role="button"] {
-  cursor: url("./journal/my-journal/src/assets/Cursors/aero_link.cur"), pointer;
+  cursor: url("../assets/Cursors/Link Select.cur"), pointer;
 }
 
 .tv-stage p,
 .tv-stage h1,
 .tv-stage h2,
 .tv-stage span {
-  cursor: url("./journal/my-journal/src/assets/Cursors/beam_r.cur"), text;
+  cursor: url("../assets/Cursors/Text Select.cur"), text;
 }
 
 .tv-stage .is-loading {
-  cursor: url("./journal/my-journal/src/assets/Cursors/busy_i.cur"), wait;
+  cursor: url("../assets/Cursors/Busy.cur"), wait;
 }
 
 /*For drag states

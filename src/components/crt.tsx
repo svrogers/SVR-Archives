@@ -1,5 +1,5 @@
 import "./crt.css";
-import crtPng from "./assets/crt.png";
+import crtPng from "../assets/crt.png";
 import { useEffect, useRef, useState } from "react";
 
 function handleToggle(screen: HTMLDivElement, isOn: boolean): Animation {
@@ -82,7 +82,17 @@ function handleToggle(screen: HTMLDivElement, isOn: boolean): Animation {
   return animation;
 }
 
-export default function CRT({ children }: { children: React.ReactNode }) {
+export default function CRT({
+  children,
+  flush = false,
+  offContent,
+}: {
+  children: React.ReactNode;
+  /** Remove the screen padding/scrolling, e.g. when the screen holds an iframe. */
+  flush?: boolean;
+  /** Shown on the screen while the TV is powered off. Without it, the screen goes blank. */
+  offContent?: React.ReactNode;
+}) {
   const [isOn, setIsOn] = useState(true);
   const screenWrapperRef = useRef<HTMLDivElement>(null);
   const buttonRef = useRef<HTMLButtonElement>(null);
@@ -100,17 +110,20 @@ export default function CRT({ children }: { children: React.ReactNode }) {
       <div className="tv-stage">
         <div className="screen-size">
           <div className="screen-content-wrapper" ref={screenWrapperRef}>
+            {/* Children stay mounted while off, so e.g. the iframe keeps its page. */}
             <div
-              
-              className={`screen-content ${isOn ? "on" : "off"}`}
+              className={`screen-content ${isOn ? "on" : "off"} ${flush ? "flush" : ""}`}
             >
               {children}
             </div>
+            {!isOn && offContent && (
+              <div className="screen-content">{offContent}</div>
+            )}
           </div>
           <div className="screen-bezel"></div>
           <div className="scanlines"></div>
         </div>
-        <img className="tv-overlay" src={crtPng} alt="" />
+        <img className="tv-overlay" src={crtPng.src} alt="" />
         <button
           ref={buttonRef}
           className={`tv-button ${isOn ? "on" : "off"}`}

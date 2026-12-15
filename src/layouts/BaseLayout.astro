@@ -24,8 +24,11 @@ const nav = [
   { href: "/", label: "Home" },
   { href: "/music/", label: "Music", icon: cdIcon },
   { href: "/about/", label: "About", icon: infoIcon },
-  { href: "/inception/", label: "Inception", icon: favicon, class: "inception-tab" },
 ];
+
+// The Inception tab (the CRT page) is always shown. At MAX_INCEPTION_DEPTH the
+// Inception page itself shows a "maximum depth" screen instead of another TV.
+const inceptionTab = { href: "/inception/", label: "Inception", icon: favicon };
 
 // Left sidebar placeholder boxes. Content still to be decided: change the titles and fill in the markup below.
 const sidebarSections = ["Section 1"];
@@ -44,14 +47,24 @@ const isCurrent = (href: string) =>
     <meta name="generator" content={Astro.generator} />
     <link rel="icon" href={favicon} type="image/x-icon" />
     <script is:inline>
-  if (window.self !== window.top) {
-    document.documentElement.classList.add("in-crt");
-  }
-  /** check whether the page is running inside the CRT iframe. */
-</script>
-<style is:global>
-  .inception-tab { display: none; }
-</style>
+      /* Mark the page when it is running inside the CRT iframe. */
+      if (window.self !== window.top) {
+        document.documentElement.classList.add("in-crt");
+
+        /* Navigations inside an iframe are added to the TOP window's history,
+           so every click in the CRT (at any nesting level) would need its own
+           back press to undo. Replace instead, so nothing piles up there. */
+        document.addEventListener("click", (e) => {
+          if (e.defaultPrevented || e.button !== 0) return;
+          if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+          const a = e.target.closest && e.target.closest("a[href]");
+          if (!a || a.hasAttribute("download")) return;
+          if (a.target && a.target !== "_self") return;
+          e.preventDefault();
+          window.location.replace(a.href);
+        });
+      }
+    </script>
   </head>
   <body>
     <a class="skip-link" href="#main">
@@ -126,10 +139,9 @@ const isCurrent = (href: string) =>
         </header>
 
         <nav class="tabs" aria-label="Main">
-          <ul>
+          <ul id="main-tabs">
             {nav.map((item) => (
-              <li
-              class={item.class && item.class}>
+              <li>
                 <div style=" display: flex; flex-direction: row; justify-content: center;">
                   <a
                     href={item.href}
@@ -147,6 +159,21 @@ const isCurrent = (href: string) =>
                 </div>
               </li>
             ))}
+            <li class="inception-tab">
+              <div style=" display: flex; flex-direction: row; justify-content: center;">
+                <a
+                  href={inceptionTab.href}
+                  aria-current={isCurrent(inceptionTab.href) ? "page" : undefined}
+                >
+                  <img
+                    src={inceptionTab.icon}
+                    alt=""
+                    style="width: 12px; height: auto;"
+                  />
+                  {"  " + inceptionTab.label}
+                </a>
+              </div>
+            </li>
           </ul>
         </nav>
 

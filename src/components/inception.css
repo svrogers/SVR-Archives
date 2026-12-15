@@ -1,0 +1,96 @@
+:root{
+  --text-flicker-time: 0.08s;
+}
+
+body:has(.inception) {
+  margin: 0;
+}
+
+.inception {
+  background: black;
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* The TV is square: make it as big as the viewport allows in both directions. */
+.inception .tv-stage {
+  width: min(100vw, 100svh);
+  max-width: none;
+}
+
+/* ---------- start screen ---------- */
+
+.crt-start {
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  color: white;
+  text-align: center;
+  font:
+    18px/145% ui-monospace,
+    Consolas,
+    monospace;
+}
+
+
+.crt-start-title {
+  margin: 0;
+  color: white;
+  font: inherit;
+  font-size: 1.6rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  animation: textflicker var(--text-flicker-time) infinite alternate;
+}
+
+.crt-start-button {
+  font: inherit;
+  font-size: 1rem;
+  letter-spacing: 0.3em;
+  color: white;
+  background: transparent;
+  border: 2px solid white;
+  border-radius: 0.5rem;
+  padding: 0.3rem 1.4rem;
+  text-shadow: inherit;
+  animation: textflicker var(--text-flicker-time) infinite alternate;
+}
+
+
+.crt-start-button:hover{
+  background: yellow;
+  border: 2px yellow solid;
+  color: black;
+
+}
+.crt-start-hint {
+  margin: 0;
+  font-size: 0.8rem;
+  animation: crt-blink 1.2s steps(1) infinite;
+}
+
+@keyframes crt-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+/* ---------- site iframe ---------- */
+
+.crt-iframe-wrap {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: black;
+}
+
+.crt-iframe {
+  border: 0;
+  display: block;
+  transform-origin: top left;
+}
