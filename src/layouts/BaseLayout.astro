@@ -1,6 +1,7 @@
 ---
 import "../styles/global.css";
 import RandomFact from "../components/RandomFact.astro";
+import FaveMusic from "../components/FaveMusic.astro";
 import favicon from "../assets/icons/favicon.ico";
 import wipIcon from "../assets/icons/imageres_1403.ico";
 import cdIcon from "../assets/icons/shell32_228.ico";
@@ -79,33 +80,7 @@ const isCurrent = (href: string) =>
             />
             Fave music right now
           </h2>
-          <div class="small">
-            <p>
-              Cristofeu, Von Riu
-              <br />
-              <b>Von Cristeuf Vol.1</b> [album]
-            </p>
-            <p>
-              Janaway
-              <br />
-              <b>Jungle Funk Vol.3</b> [album]
-            </p>
-            <p>
-              Big Bud
-              <br />
-              <b>Infinity + Infinity</b> [album]
-            </p>
-            <p>
-              Underworld
-              <br />
-              <b>Cowgirl</b> [song]
-            </p>
-            <p>
-              Marcos Valle
-              <br />
-              <b>Agua de coco</b> [song]
-            </p>
-          </div>
+          <FaveMusic />
         </section>
         <section class="sidebar-section">
           <h2>

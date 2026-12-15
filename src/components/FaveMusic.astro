@@ -1,0 +1,39 @@
+---
+// Picks live in src/content/fave-music.md: each "- Artist - Title [kind]" bullet is one pick.
+import musicMarkdown from '../content/fave-music.md?raw';
+
+interface Pick {
+  artist: string;
+  title: string;
+  kind?: string;
+}
+
+const picks: Pick[] = musicMarkdown
+  .split(/\r?\n/)
+  .map((line) => line.match(/^\s*[-*+]\s+(.*\S)\s*$/)?.[1])
+  .filter((item): item is string => Boolean(item))
+  .map((item) => {
+    const [, rest, kind] = item.match(/^(.*?)\s*(?:\[([^\]]+)\])?$/) ?? [, item];
+    const split = rest!.indexOf(' - ');
+    if (split === -1) {
+      throw new Error(
+        `src/content/fave-music.md: "${item}" needs an artist and a title separated by " - ", e.g. "- Underworld - Cowgirl [song]".`,
+      );
+    }
+    return {
+      artist: rest!.slice(0, split).trim(),
+      title: rest!.slice(split + 3).trim(),
+      kind: kind?.trim(),
+    };
+  });
+---
+
+<div class="small">
+  {picks.map((pick) => (
+    <p>
+      {pick.artist}
+      <br />
+      <b>{pick.title}</b>{pick.kind && ` [${pick.kind}]`}
+    </p>
+  ))}
+</div>
