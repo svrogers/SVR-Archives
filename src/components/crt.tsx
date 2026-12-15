@@ -107,7 +107,7 @@ export default function CRT({
   // }, [isOn]);
   return (
     <>
-      <div className="tv-stage">
+      <div className="crt-pic">
         <div className="screen-size">
           <div className="screen-content-wrapper" ref={screenWrapperRef}>
             {/* Children stay mounted while off, so e.g. the iframe keeps its page. */}
@@ -123,10 +123,10 @@ export default function CRT({
           <div className="screen-bezel"></div>
           <div className="scanlines"></div>
         </div>
-        <img className="tv-overlay" src={crtPng.src} alt="" />
+        <img className="crt-overlay" src={crtPng.src} alt="" />
         <button
           ref={buttonRef}
-          className={`tv-button ${isOn ? "on" : "off"}`}
+          className={`crt-button ${isOn ? "on" : "off"}`}
           onClick={() => {
             setIsOn((prev) => !prev);
             // handleToggle(screenWrapperRef, isOn)

@@ -43,8 +43,25 @@ function SiteScreen({ src }: { src: string }) {
 }
 
 function StartScreen({ onStart }: { onStart: () => void }) {
+  const rootRef = useRef<HTMLDivElement>(null);
+
+  // Pressing Enter anywhere on the page counts as clicking "enter".
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key !== "Enter" || e.repeat || e.defaultPrevented) return;
+      // A focused button or link already turns Enter into its own click.
+      if ((e.target as Element | null)?.closest?.("button, a, input, textarea, select")) return;
+      // The start screen stays mounted while the TV is off: ignore Enter then.
+      if (rootRef.current?.closest(".screen-content.off")) return;
+      e.preventDefault();
+      onStart();
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [onStart]);
+
   return (
-    <div className="crt-start">
+    <div className="crt-start" ref={rootRef}>
       <section className="crt-start-cube">
         <TheCube xRotationDirBool={true} yRotationDirBool={true} topBottomPerspBool={false} />
       </section>
@@ -85,11 +102,11 @@ function GoBackScreen() {
       <section className="crt-start-cube">
         <TheCube xRotationDirBool={false} yRotationDirBool={true} topBottomPerspBool={false} />
       </section>
-      <h1 className="crt-start-title">Do you want to go back?</h1>
+      <h1 className="crt-start-title">Do you really want to go back?</h1>
       <button className="crt-start-button" onClick={leaveInception} autoFocus>
         BACK
       </button>
-      <p className="crt-start-hint">or press power to stay</p>
+      <p className="crt-start-hint">press power to stay</p>
       <section className="crt-start-cube">
         <TheCube xRotationDirBool={false} yRotationDirBool={false} topBottomPerspBool={true} />
       </section>
@@ -104,7 +121,7 @@ function MaxDepthScreen() {
       <section className="crt-start-cube">
         <TheCube xRotationDirBool={true} yRotationDirBool={false} topBottomPerspBool={false} />
       </section>
-      <h1 className="crt-start-title">you have reached maximum inception depth</h1>
+      <h1 className="crt-start-title">max_inception_depth</h1>
       <section className="crt-start-cube">
         <TheCube xRotationDirBool={false} yRotationDirBool={true} topBottomPerspBool={true} />
       </section>

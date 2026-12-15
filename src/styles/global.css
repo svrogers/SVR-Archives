@@ -6,12 +6,6 @@
 
 :root {
   /* colours */
-  --colour-page-bg: rgb(
-    192,
-    192,
-    192,
-    var(--bg-opacity)
-  ); /* the grey "desktop" around the page */
   --colour-bg: rgb(200, 200, 200, var(--bg-opacity)); /* the page itself */
   --colour-text: #000000;
   --colour-muted: #555555;
@@ -64,8 +58,6 @@ html {
 body {
   margin: 0;
   padding: var(--gap);
-  /* background: var(--colour-page-bg); */
-  /* background: var(--colour-page-bg) url("") repeat; */
   background: url("../assets/nightSkyCity.jpg");
   background-size: cover;
   color: var(--colour-text);
@@ -134,7 +126,7 @@ a:active {
 }
 
 button {
-  border-radius: 5px;
+  border-radius: 0.3rem;
 }
 
 button:hover {
@@ -217,19 +209,6 @@ li::marker {
   padding: 0.25em 0.5em;
   background: var(--colour-bg);
   z-index: 1;
-}
-
-/* A bevelled box, like an old window panel. */
-.box {
-  margin: 1.5em 0;
-  padding: 0.25em var(--gap) var(--gap);
-  background: var(--colour-box-bg);
-  border: var(--border-width) solid;
-  border-color: var(--colour-border-light) var(--colour-border-dark)
-    var(--colour-border-dark) var(--colour-border-light);
-}
-.box > h2:first-child {
-  margin-top: 0.5em;
 }
 
 /* ---------- header and footer ---------- */
