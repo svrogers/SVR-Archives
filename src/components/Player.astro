@@ -1,0 +1,43 @@
+---
+/**
+ * Reusable media player. Every page plays media through this component,
+ * so reskinning playback only means changing this one file.
+ *
+ * Adding the retro React player later:
+ *   1. Run `npx astro add react`.
+ *   2. Create src/components/RetroPlayer.jsx (or .tsx) that accepts the same
+ *      props as this component: { type, src, title, poster }.
+ *   3. In the audio branch below, render instead:
+ *        <RetroPlayer client:visible type={type} src={src} title={title} poster={poster} />
+ *      Keep the native <audio> inside it as a fallback for no-JS visitors.
+ * The props are plain strings, so they pass to an island unchanged.
+ */
+interface Props {
+  type: 'audio' | 'video';
+  /** Full URL of the media file. */
+  src: string;
+  /** Used for accessible labels. */
+  title: string;
+  /** Optional image URL, used as the video poster. */
+  poster?: string;
+}
+
+const { type, src, title, poster } = Astro.props;
+---
+
+<div class="player" data-player data-type={type}>
+  {
+    type === 'audio' ? (
+      <audio controls preload="none" src={src} aria-label={`Play ${title}`}>
+        Your browser can't play this audio. <a href={src}>Download the file</a>.
+      </audio>
+    ) : (
+      <video controls preload="metadata" playsinline src={src} poster={poster} aria-label={`Play ${title}`}>
+        Your browser can't play this video. <a href={src}>Download the file</a>.
+      </video>
+    )
+  }
+  <p class="player-fallback small">
+    Not playing? <a href={src} download>Download the {type === 'audio' ? 'audio' : 'video'} file</a>.
+  </p>
+</div>

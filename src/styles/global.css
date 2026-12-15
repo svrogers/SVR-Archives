@@ -1,0 +1,477 @@
+/*
+ * Music Journal: global styles
+ * A deliberately plain, early-2000s personal homepage look.
+ * To retheme, change the variables in :root below. Nothing else needs touching.
+ */
+
+:root {
+  /* colours */
+  --colour-page-bg: rgb(
+    192,
+    192,
+    192,
+    var(--bg-opacity)
+  ); /* the grey "desktop" around the page */
+  --colour-bg: rgb(200, 200, 200, var(--bg-opacity)); /* the page itself */
+  --colour-text: #000000;
+  --colour-muted: #555555;
+  --colour-link: #0000ee;
+  --colour-link-visited: #551a8b;
+  --colour-link-active: #ee0000;
+  --colour-accent: #000080; /* headings, site name, header bar */
+  --colour-accent-text: #ffffff; /* text on the accent colour */
+  --colour-box-bg: var(
+    --colour-bg
+  ); /* background of boxes and pre/code blocks */
+  --colour-border-light: #ffffff;
+  --colour-border-dark: #808080;
+  --colour-rule: #808080;
+  --colour-highlight: #ffdd00;
+  --colour-muted-tab: #9d9d9d;
+
+  --bg-opacity: 0.9;
+
+  /* type */
+  --font: "Times New Roman", "Lora", "Monospace", "Courier New";
+  --font-body: var(--font);
+  --font-ui: var(--font);
+  --font-mono: var(--font);
+  --font-size-base: 1rem;
+  --font-size-small: 0.85rem;
+  --font-size-x-small: 0.6rem;
+  --line-height: 1.45;
+
+  /* layout */
+  --page-width: 760px;
+  --sidebar-width: 200px;
+  --gap: 1rem;
+  --border-width: 2px;
+}
+
+/* ---------- base ---------- */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  padding: var(--gap);
+  /* background: var(--colour-page-bg); */
+  /* background: var(--colour-page-bg) url("") repeat; */
+  background: url("../assets/nightSkyCity.jpg");
+  background-size: cover;
+  color: var(--colour-text);
+  font-family: var(--font-body);
+  font-size: var(--font-size-base);
+  line-height: var(--line-height);
+}
+
+.page {
+  max-width: var(--page-width);
+  margin: 0 auto;
+  padding: var(--gap) calc(var(--gap) * 1.5);
+  background: var(--colour-bg);
+  border: var(--border-width) solid;
+  border-color: var(--colour-border-light) var(--colour-border-dark)
+    var(--colour-border-dark) var(--colour-border-light);
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-ui);
+  color: var(--colour-accent);
+  line-height: 1.2;
+  margin: 1.2em 0 0.5em;
+}
+
+h1 {
+  font-size: 1.6rem;
+}
+h2 {
+  font-size: 1.2rem;
+}
+h3 {
+  font-size: 1rem;
+}
+
+h1,
+h2,
+h3 {
+  font-style: italic;
+}
+
+main > h1:first-child,
+article > h1:first-child {
+  margin-top: 0.5em;
+}
+
+p,
+ul,
+ol {
+  margin: 0 0 1em;
+}
+
+a {
+  color: var(--colour-link);
+}
+a:visited {
+  color: var(--colour-link-visited);
+}
+a:hover {
+  text-decoration: none;
+}
+a:active {
+  color: var(--colour-link-active);
+}
+
+button {
+  border-radius: 5px;
+}
+
+button:hover {
+  background-color: var(--colour-highlight);
+}
+
+hr {
+  border: 0;
+  border-top: 1px solid var(--colour-rule);
+  margin: 1.5em 0;
+}
+
+img,
+video {
+  max-width: 100%;
+  height: auto;
+}
+
+code,
+pre {
+  font-family: var(--font-mono);
+}
+
+pre {
+  overflow-x: auto;
+  padding: 0.5em;
+  background: var(--colour-box-bg);
+  border: 1px solid var(--colour-border-dark);
+}
+
+blockquote {
+  margin: 0 0 1em;
+  padding-left: 1em;
+  border-left: 3px solid var(--colour-border-dark);
+  color: var(--colour-muted);
+}
+
+:focus-visible {
+  outline: 2px dotted var(--colour-text);
+  outline-offset: 2px;
+}
+
+li::marker {
+  /* content: "✯"; */
+  content: "✦    ";
+}
+
+.flag-icon {
+  width: 50px;
+  height: auto;
+  object-fit: cover;
+  display: block;
+}
+
+.icon {
+  padding: 0 10px 0;
+}
+
+.tldr-toggle {
+  font-family: var(--font-ui);
+  margin-bottom: 0.5em;
+}
+
+/* ---------- helpers ---------- */
+
+.small {
+  font-size: var(--font-size-small);
+}
+.muted {
+  color: var(--colour-muted);
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+}
+.skip-link:focus {
+  left: var(--gap);
+  top: var(--gap);
+  padding: 0.25em 0.5em;
+  background: var(--colour-bg);
+  z-index: 1;
+}
+
+/* A bevelled box, like an old window panel. */
+.box {
+  margin: 1.5em 0;
+  padding: 0.25em var(--gap) var(--gap);
+  background: var(--colour-box-bg);
+  border: var(--border-width) solid;
+  border-color: var(--colour-border-light) var(--colour-border-dark)
+    var(--colour-border-dark) var(--colour-border-light);
+}
+.box > h2:first-child {
+  margin-top: 0.5em;
+}
+
+/* ---------- header and footer ---------- */
+
+.site-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.25em var(--gap);
+  /* margin: calc(var(--gap) * -1) calc(var(--gap) * -1.5) var(--gap); */
+  margin-left: -20px;
+  margin-top: -14px;
+  margin-right: -20px;
+  margin-bottom: var(--gap);
+  padding: 0.4em calc(var(--gap) * 1.5);
+  padding-left: 10px;
+  background: var(--colour-accent);
+  font-family: var(--font-ui);
+}
+
+.site-header a,
+.site-header a:visited {
+  color: var(--colour-accent-text);
+}
+
+.site-name {
+  font-size: 1.25rem;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+/* ---------- tabs ---------- */
+
+.tabs ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px;
+  margin: 0 0 var(--gap);
+  padding: 0 0 0 0.5em;
+  list-style: none;
+  border-bottom: var(--border-width) solid var(--colour-border-dark);
+  font-family: var(--font-ui);
+  font-size: var(--font-size-small);
+}
+
+.tabs li::marker {
+  content: none;
+}
+
+.tabs a,
+.tabs a:visited {
+  display: block;
+  position: relative;
+  top: var(--border-width);
+  padding: 0.3em 0.9em;
+  /* padding: 0.3em 0.9em 0.3em 0.5em; */
+  color: var(--colour-text);
+  text-decoration: none;
+  border: var(--border-width) solid;
+  border-color: var(--colour-border-light) var(--colour-border-dark)
+    var(--colour-border-dark) var(--colour-border-light);
+  border-radius: 4px 4px 0 0;
+  background-color: var(--colour-muted-tab);
+}
+
+.tabs a:hover {
+  text-decoration: underline;
+  background: var(--colour-highlight);
+}
+
+.tabs a[aria-current="page"] {
+  padding-top: 0.5em;
+  margin-top: -0.2em;
+  font-weight: bold;
+  /* background: var(--colour-bg); */
+  background: none !important;
+  border-bottom-color: transparent;
+}
+
+/* ---------- sidebar layout ---------- */
+
+/* The sidebar sits outside the page panel, on the background, as separate islands. */
+.site {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  gap: var(--gap);
+  max-width: calc(var(--page-width) + var(--sidebar-width) + var(--gap));
+  margin: 0 auto;
+}
+
+.site > .page {
+  flex: 1 1 auto;
+  min-width: 0;
+  margin: 0;
+}
+
+.sidebar {
+  flex: 0 0 var(--sidebar-width);
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap);
+}
+
+.sidebar-section {
+  margin: 0;
+  padding: 0 0.75em 0.5em;
+  background: var(--colour-box-bg);
+  border: var(--border-width) solid;
+  border-color: var(--colour-border-light) var(--colour-border-dark)
+    var(--colour-border-dark) var(--colour-border-light);
+}
+
+.sidebar-section h2 {
+  margin: 0 -0.75em 0.5em;
+  padding: 0.2em 0.75em;
+  background: var(--colour-accent);
+  color: var(--colour-accent-text);
+  font-size: var(--font-size-small);
+}
+
+.sidebar-section p:last-child {
+  margin-bottom: 0;
+}
+
+/* ---------- random fact ---------- */
+
+.fact {
+  font-size: var(--font-size-small);
+  margin-bottom: 0.5em;
+}
+
+.sidebar-section button {
+  font-family: var(--font-ui);
+  font-size: var(--font-size-x-small);
+  margin-bottom: 0.25em;
+}
+
+.site-footer {
+  color: var(--colour-muted);
+  text-align: center;
+}
+
+/* ---------- entries ---------- */
+
+.entry-list {
+  list-style: square;
+  padding-left: 1.5em;
+}
+
+.entry-list li {
+  margin-bottom: 0.6em;
+}
+
+.entry-type {
+  font-family: var(--font-mono);
+  font-size: var(--font-size-small);
+  color: var(--colour-muted);
+}
+
+.entry-desc {
+  font-size: var(--font-size-small);
+}
+
+.meta {
+  color: var(--colour-muted);
+  font-family: var(--font-ui);
+}
+
+.cover {
+  display: block;
+  width: 100%;
+  max-width: 320px;
+  margin: 0 0 var(--gap);
+  border: 1px solid var(--colour-border-dark);
+}
+
+.entry-nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5em var(--gap);
+}
+.entry-nav hr {
+  flex-basis: 100%;
+  margin-bottom: 0.5em;
+}
+
+/* ---------- player ---------- */
+
+.player {
+  margin: var(--gap) 0;
+  padding: 0.75em;
+  background: var(--colour-box-bg);
+  border: var(--border-width) solid;
+  border-color: var(--colour-border-dark) var(--colour-border-light)
+    var(--colour-border-light) var(--colour-border-dark);
+}
+
+.player audio,
+.player video {
+  display: block;
+  width: 100%;
+}
+
+.player video {
+  background: #000;
+}
+
+.player-fallback {
+  margin: 0.5em 0 0;
+  color: var(--colour-muted);
+}
+
+/* ---------- small screens ---------- */
+
+@media (max-width: 600px) {
+  body {
+    padding: 0;
+  }
+
+  .page {
+    border: 0;
+    padding: var(--gap);
+  }
+
+  .site-header {
+    margin: calc(var(--gap) * -1) calc(var(--gap) * -1) var(--gap);
+    padding: 0.5em var(--gap);
+  }
+}
+
+/* Sidebar drops below the content on narrower screens. */
+@media (max-width: 760px) {
+  .site {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .sidebar {
+    flex-basis: auto;
+    order: 1;
+  }
+}

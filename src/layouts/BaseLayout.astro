@@ -1,0 +1,164 @@
+---
+import "../styles/global.css";
+import RandomFact from "../components/RandomFact.astro";
+import favicon from "../assets/icons/favicon.ico";
+import wipIcon from "../assets/icons/imageres_1403.ico";
+import cdIcon from "../assets/icons/shell32_228.ico";
+import infoIcon from "../assets/icons/shell32_16783.ico";
+import starIcon from "../assets/icons/shell32_44.ico";
+
+interface Props {
+  /** Page title; the site name is appended. */
+  title?: string;
+  description?: string;
+}
+
+const SITE_NAME = "SVR Archives";
+const {
+  title,
+  description = "Songs, snippets, and videos from an electronic music producer. Plus more.",
+} = Astro.props;
+const fullTitle = title ? `${title} | ${SITE_NAME}` : SITE_NAME;
+
+const nav = [
+  { href: "/", label: "Home" },
+  { href: "/music/", label: "Music", icon: cdIcon },
+  { href: "/about/", label: "About", icon: infoIcon },
+  { href: "/inception/", label: "Inception", icon: favicon, class: "inception-tab" },
+];
+
+// Left sidebar placeholder boxes. Content still to be decided: change the titles and fill in the markup below.
+const sidebarSections = ["Section 1"];
+const current = Astro.url.pathname;
+const isCurrent = (href: string) =>
+  href === "/" ? current === "/" : current.startsWith(href);
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <meta name="generator" content={Astro.generator} />
+    <link rel="icon" href={favicon} type="image/x-icon" />
+    <script is:inline>
+  if (window.self !== window.top) {
+    document.documentElement.classList.add("in-crt");
+  }
+  /** check whether the page is running inside the CRT iframe. */
+</script>
+<style is:global>
+  .inception-tab { display: none; }
+</style>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">
+      Skip to content
+    </a>
+    <div class="site">
+      <aside class="sidebar" aria-label="Sidebar">
+        {sidebarSections.map((heading) => (
+          <section class="sidebar-section">
+            <h2>{heading}</h2>
+            <p class="small muted">Coming soon.</p>
+          </section>
+        ))}
+        <section class="sidebar-section">
+          <h2>
+            <img
+              src={starIcon}
+              alt=""
+              style="width: 12px; height: auto; padding: 0 0 0 0"
+            />
+            Fave music right now
+          </h2>
+          <div class="small">
+            <p>
+              Cristofeu, Von Riu
+              <br />
+              <b>Von Cristeuf Vol.1</b> [album]
+            </p>
+            <p>
+              Janaway
+              <br />
+              <b>Jungle Funk Vol.3</b> [album]
+            </p>
+            <p>
+              Big Bud
+              <br />
+              <b>Infinity + Infinity</b> [album]
+            </p>
+            <p>
+              Underworld
+              <br />
+              <b>Cowgirl</b> [song]
+            </p>
+            <p>
+              Marcos Valle
+              <br />
+              <b>Agua de coco</b> [song]
+            </p>
+          </div>
+        </section>
+        <section class="sidebar-section">
+          <h2>
+            <img
+              src={starIcon}
+              alt=""
+              style="width: 12px; height: auto; padding: 0 0 0 0"
+            />
+            Fave Facts
+          </h2>
+          <RandomFact />
+        </section>
+      </aside>
+
+      <div class="page">
+        <header class="site-header">
+          <div style=" display: flex; flex-direction: row; justify-content: center;">
+            <a class="site-name" href="/">
+              <img src={favicon} alt="" style="width: 16px; height: auto;" />
+              {"   " + SITE_NAME}
+            </a>
+          </div>
+        </header>
+
+        <nav class="tabs" aria-label="Main">
+          <ul>
+            {nav.map((item) => (
+              <li
+              class={item.class && item.class}>
+                <div style=" display: flex; flex-direction: row; justify-content: center;">
+                  <a
+                    href={item.href}
+                    aria-current={isCurrent(item.href) ? "page" : undefined}
+                  >
+                    {item.icon && (
+                      <img
+                        src={item.icon}
+                        alt=""
+                        style="width: 12px; height: auto;"
+                      />
+                    )}
+                    {"  " + item.label}
+                  </a>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </nav>
+
+        <main id="main">
+          <slot />
+        </main>
+
+        <footer class="site-footer small">
+          <hr />
+          2026 {SITE_NAME}. WIP. <img src={wipIcon} style="width: 10px;" />
+        </footer>
+      </div>
+    </div>
+  </body>
+</html>

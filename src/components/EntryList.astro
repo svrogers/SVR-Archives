@@ -1,0 +1,26 @@
+---
+import { formatDate, isoDate, type Entry } from '../lib/entries';
+
+interface Props {
+  entries: Entry[];
+}
+
+const { entries } = Astro.props;
+---
+
+<ul class="entry-list star-list">
+  {
+    entries.map((entry) => (
+      <li>
+        <span class="entry-type" title={entry.data.type}>
+          [{entry.data.type === 'audio' ? 'audio' : 'video'}]
+        </span>{' '}
+        <a href={`/journal/${entry.id}/`}>{entry.data.title}</a>{' '}
+        <time class="small muted" datetime={isoDate(entry.data.date)}>
+          {formatDate(entry.data.date)}
+        </time>
+        {entry.data.description && <div class="entry-desc">{entry.data.description}</div>}
+      </li>
+    ))
+  }
+</ul>

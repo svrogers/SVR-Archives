@@ -1,0 +1,41 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import EntryList from "../components/EntryList.astro";
+import { getSortedEntries } from "../lib/entries";
+import ballAndChainIcon from "../assets/icons/pifmgr_38.ico";
+import dynamiteIcon from "../assets/icons/pifmgr_39.ico";
+import moneyIcon from "../assets/icons/pifmgr_12.ico";
+
+const LATEST_COUNT = 5;
+const entries = await getSortedEntries();
+const latest = entries.slice(0, LATEST_COUNT);
+---
+
+<BaseLayout>
+  <h1>Welcome | Bienvenidos | Bemvindo</h1>
+  <p>
+    I'm Seb, I'm an electronic music producer and creative nerd - I like
+    exploring the intersection of music and technology.
+  </p>
+  <p>
+    Created this space as a journal of my creative journey, anything I
+    find interesting, small web dev projects, and a place to share some of my
+    music, snippets, and videos.
+  </p>
+  <center>
+    <p><i>A personal / creative / technical portfolio.</i></p>
+  </center>
+  <div style=" display: flex; flex-direction: row; justify-content: center;">
+    <img class="icon" src={ballAndChainIcon} />
+    <img class="icon" src={moneyIcon} />
+    <img class="icon" src={dynamiteIcon} />
+  </div>
+
+  <!-- <div class="box">
+    <h2>Latest entries</h2>
+    {latest.length > 0 ? <EntryList entries={latest} /> : <p>No entries yet.</p>}
+    {entries.length > LATEST_COUNT && (
+      <p><a href="/journal/">See all {entries.length} entries &raquo;</a></p>
+    )}
+  </div> -->
+</BaseLayout>

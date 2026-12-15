@@ -1,0 +1,38 @@
+
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import EntryList from '../../components/EntryList.astro';
+import { getSortedEntries, groupByYear } from '../../lib/entries';
+
+const entries = await getSortedEntries();
+const years = groupByYear(entries);
+const title = 'Music';
+---
+
+<BaseLayout title={title} description="Every entry, newest first.">
+  <h1>{title}</h1>
+  <p>All {entries.length} entries, newest first.</p>
+
+  {
+    years.length > 1 && (
+      <p class="small">
+        Jump to:{' '}
+        {years.map(({ year }, i) => (
+          <>
+            {i > 0 && ' | '}
+            <a href={`#y${year}`}>{year}</a>
+          </>
+        ))}
+      </p>
+    )
+  }
+
+  {
+    years.map(({ year, entries }) => (
+      <section aria-labelledby={`y${year}`}>
+        <h2 id={`y${year}`}>{year}</h2>
+        <EntryList entries={entries} />
+      </section>
+    ))
+  }
+</BaseLayout>
