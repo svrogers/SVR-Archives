@@ -1,14 +1,11 @@
 ---
-title: Tape Loop Sketch
+title: Coming soon...
 date: 2020-03-09
 type: audio
-media: tape-loop-sketch.mp3
-cover: tape-loop-sketch.jpg
-tags: [ambient, sampling]
-description: Piano phrase bounced to cassette and back, then looped.
+media: example.mp3
+cover: example.jpg
+tags: [example tag]
+description: example desc
 ---
 
-Recorded a short piano phrase, dubbed it to an old cassette deck, and sampled it back in.
-The wobble comes from the tape, not a plugin.
-
-This entry has a `cover` image, which shows above the player.
+Example body of text

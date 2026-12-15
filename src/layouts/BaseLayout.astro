@@ -30,8 +30,6 @@ const nav = [
 // Inception page itself shows a "maximum depth" screen instead of another TV.
 const inceptionTab = { href: "/inception/", label: "Inception", icon: favicon };
 
-// Left sidebar placeholder boxes. Content still to be decided: change the titles and fill in the markup below.
-const sidebarSections = ["Section 1"];
 const current = Astro.url.pathname;
 const isCurrent = (href: string) =>
   href === "/" ? current === "/" : current.startsWith(href);
@@ -72,12 +70,6 @@ const isCurrent = (href: string) =>
     </a>
     <div class="site">
       <aside class="sidebar" aria-label="Sidebar">
-        {sidebarSections.map((heading) => (
-          <section class="sidebar-section">
-            <h2>{heading}</h2>
-            <p class="small muted">Coming soon.</p>
-          </section>
-        ))}
         <section class="sidebar-section">
           <h2>
             <img

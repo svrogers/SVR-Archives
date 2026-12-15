@@ -184,3 +184,5 @@ All colours, fonts and sizes are CSS variables at the top of `src/styles/global.
 ## Costs
 
 This setup should cost nothing at personal-site scale. Cloudflare Pages is free for static sites. R2's free tier includes 10 GB of storage each month, and R2 never charges for downloads (egress), so listeners playing your tracks cost nothing. Check Cloudflare's current pricing pages if your library grows past a few gigabytes.
+
+.
