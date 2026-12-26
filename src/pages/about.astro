@@ -8,13 +8,15 @@ import peruFlagIcon from "../assets/flags/pe.png";
 import mexicoFlagIcon from "../assets/flags/mx.png";
 import chileFlagIcon from "../assets/flags/cl.png";
 import ecuadorFlagIcon from "../assets/flags/ec.png";
+
+const title = "About me";
 ---
 
 <BaseLayout
-  title="About"
+  title={title}
   description="About me: background, skills and contact."
 >
-  <h1>About</h1>
+  <h1>{title}</h1>
   <div class="tldr-row">
     <button
       type="button"
@@ -22,6 +24,7 @@ import ecuadorFlagIcon from "../assets/flags/ec.png";
       class="tldr-toggle"
       aria-expanded="false"
       aria-controls="tldr"
+      title="''Too long didn't read''"
     >
       <span class="label-closed">TLDR</span>
       <span class="label-open">Hide TLDR</span>
@@ -29,7 +32,7 @@ import ecuadorFlagIcon from "../assets/flags/ec.png";
     <p id="tldr" hidden>
       <i>
         Electronic music producer, analogue synthesisers, outdoor enthusiast,
-        sports, BEng Mechanical Engineering, cloud + full stack.
+        sports, BEng Mechanical Engineering, cloud + full stack development.
       </i>
     </p>
   </div>
@@ -71,26 +74,63 @@ import ecuadorFlagIcon from "../assets/flags/ec.png";
     });
   </script>
 
+  <h3>I'm Seb, 26</h3>
   <p>
-    I'm Seb, 26. I'm an electronic music producer of 15 years, with a passion
-    for exploring the intersection between audio and technology.
+    I'm an electronic music producer of 15 years, with a passion for exploring
+    the intersection between audio and technology.
   </p>
-
   <p>
     It started with mucking about on GarageBand at 11 years old. Moving onto FL
     Studio by 13 or 14, studying{" "}
     <a href="https://www.youtube.com/@BASEDGUTTA/videos">Based Gutta</a>{" "}
     tutorials on YouTube, and now, I must've learnt almost every VST in FL, I've
     experimented with algorithmic coded music on{" "}
-    <a href="https://strudel.cc/">Strudel.cc</a>, and I'm currently building a
-    small collection of analogue hardware. Hopefully I'll have a DAW-less live
-    setup up and running shortly, and I'm thinking of learning Ableton... soon
-    come.
+    <a href="https://strudel.cc/">Strudel.cc</a>, and I'm building a collection
+    of analogue hardware. Hopefully I'll have a DAW-less live setup up and
+    running shortly, and I'm thinking of learning Ableton... soon come.
+  </p>
+  <p>
+    After school, I took my love of maths, physics, and design into studying
+    Mechanical Engineering at Loughborough University. I saw the fundamentals of
+    sound design I'd learnt in digital synthesisers popup all across my modules
+    as I learnt about signal processing, and learnt to derive the principle
+    formulas that underpin different areas of engineering.
+  </p>
+  <p>
+    I loved learning about signal processing as I learnt it to be a fundamental
+    mathematics to modelling the behaviour of the physical world, and how that
+    mathematics propagates almost every area of engineering, from robotics, to
+    acoustics, and even fluid dynamics.
+  </p>
+  <p>
+    Throughout my dissertation project I explored the modelling and design of
+    exhaust muffler systems, ambitiously choosing to venture into acoustic
+    modelling - a branch of engineering mathematics my supervisor hadn't
+    explored before, and one I'd later find out, the other professors in
+    Mechanical Engineering department hadn't explored either.
   </p>
 
-  <p>I'm also a big sportsman and outdoors enthusiast.</p>
+  <p>
+    <i>Acoustics of Ducts and Mufflers - M.L. Munjal</i> became my bible.
+  </p>
 
   <p>
+    Using the acoustic modelling techniques I taught myself, I developed a
+    MATLAB app for tailored muffler design. I had always taken a liking to
+    modelling and simulating mathematic models using technology, whether that
+    was MATLAB, STAR CCM+ for fluid dynamics, or NX11 for CAD, but out of them
+    all I loved the raw maths, and logical formatting of code that learning
+    MATLAB exposed me to.
+  </p>
+  <p>
+    I later chose to make a switch into working in tech, where I learnt more
+    about cloud infrastructure, web applications, server-side scripting, and
+    high-level cybersecurity principles.
+  </p>
+  <!-- 
+  <p>I'm also a big sportsman and outdoors enthusiast.</p>
+
+ <p>
     <b>Outdoors:</b> hiking, climbing, skiing, cycling, wild swimming, surfing,
     mountaineering, cliff jumping, coasteering.
   </p>
@@ -100,108 +140,21 @@ import ecuadorFlagIcon from "../assets/flags/ec.png";
     bouldering
   </p>
 
-  <p>Etcetera, etcetera, etcetera</p>
-
-  <p>
-    I also love travelling and recently travelled through Latin America over
-    2025-2026 for 13 months.
-  </p>
-
-  <!-- <p style="text-align: center;">
-  <b>Colombia → Brasil → Argentina → Bolivia → Peru → Mexico → Ecuador → Peru → Chile</b>
-</p> -->
-
-  <div style="display: flex; justify-content: center; align-items: flex-start; gap: 1.5rem; flex-wrap: wrap; text-align: center;">
-    <div style="display: flex; flex-direction: column; align-items: center;">
-      <b>Colombia</b>
-      <img class="flag-icon" src={colombiaFlagIcon.src} alt="Colombia" />
-    </div>
-    <p>→</p>
-    <div style="display: flex; flex-direction: column; align-items: center;">
-      <b>Brasil</b>
-      <img class="flag-icon" src={brasilFlagIcon.src} alt="Brasil" />
-    </div>
-    <p>→</p>
-    <div style="display: flex; flex-direction: column; align-items: center;">
-      <b>Argentina</b>
-      <img class="flag-icon" src={argentinaFlagIcon.src} alt="Argentina" />
-    </div>
-    <p>→</p>
-    <div style="display: flex; flex-direction: column; align-items: center;">
-      <b>Bolivia</b>
-      <img class="flag-icon" src={boliviaFlagIcon.src} alt="Bolivia" />
-    </div>
-    <p>→</p>
-    <div style="display: flex; flex-direction: column; align-items: center;">
-      <b>Peru</b>
-      <img class="flag-icon" src={peruFlagIcon.src} alt="Peru" />
-    </div>
-    <p>→</p>
-    <div style="display: flex; flex-direction: column; align-items: center;">
-      <b>Mexico</b>
-      <img class="flag-icon" src={mexicoFlagIcon.src} alt="Mexico" />
-    </div>
-    <p>→</p>
-    <div style="display: flex; flex-direction: column; align-items: center;">
-      <b>Ecuador</b>
-      <img class="flag-icon" src={ecuadorFlagIcon.src} alt="Ecuador" />
-    </div>
-    <p>→</p>
-    <div style="display: flex; flex-direction: column; align-items: center;">
-      <b>Peru</b>
-      <img class="flag-icon" src={peruFlagIcon.src} alt="Peru" />
-    </div>
-    <p>→</p>
-    <div style="display: flex; flex-direction: column; align-items: center;">
-      <b>Chile</b>
-      <img class="flag-icon" src={chileFlagIcon.src} alt="Chile" />
-    </div>
-  </div>
-  <br />
-  <p>
-    I've seen so many different places and terrains, met people from all around
-    the world, and volunteered in lots of different organisations.
-  </p>
-  <p>
-    My proudest achievments during the trip are:
-    <ul>
-      <li>
-        Hiking an 8 day, fully self-guided trek through the Huayhuash trail
-        around 4000-5000m above sea level - carrying everything on my own back ~
-        around 22kg.
-      </li>
-      <li>
-        Summitting a 6,088m mountain in Bolvia, Huayna Potosi. Learning to use
-        crampons and ice picks.
-      </li>
-      <li>
-        Living 4 days on a cargo boat travelling into the Amazon, from
-        Yurumaguas to Iquitos, sleeping in hammocks.
-      </li>
-      <li>
-        Reaching a solid level of conversational Spanish, even understanding the
-        Chileno country accent. I'd go days only speaking Spanish.
-      </li>
-      <li>
-        Reaching a solid beginner level in Brasillian Portuguese. I could
-        understand and have decent conversations.
-      </li>
-    </ul>
-  </p>
+  <p>Etcetera, etcetera, etcetera</p> -->
 
   <h2>Skills and tools</h2>
   <ul>
     <li>
-      <b>Audio Gear:</b> Elektron Syntakt, Behringer Deepmind 12, Piano,
-      Hercules DJCONTROL MP3 E2
+      <b>Audio Gear:</b> Elektron Syntakt, Behringer Deepmind 12, Korg Monotron,
+      Piano, Hercules DJCONTROL MP3 E2
     </li>
     <li>
       <b>Programming:</b> JavaScript, Node.js, PHP, SQL, HTML/CSS, MATLAB, a bit
       of React and TypeScript too
     </li>
     <li>
-      <b>Languages:</b> English (Fluent), Spanish (B2), Brasillian Portuguese
-      (A2)
+      <b>Languages:</b> English (Fluent), Español (B1 ~ B2), Português
+      Brasiliero (A1)
     </li>
     <li>
       <b>Cloud technologies:</b> Oracle Cloud (OCI, integrations, database,
@@ -214,7 +167,7 @@ import ecuadorFlagIcon from "../assets/flags/ec.png";
   <b>Loughborough University, BEng (Hons) Mechanical Engineering, 2.1</b>
   <ul>
     <li>
-      Specialised in Vibration, Acoustics, Fluid Dynamics, Robotics, Control
+      Specialised in Acoustics, Vibration, Fluid Dynamics, Robotics, Control
       Systems, Machine Vision
     </li>
     <li>

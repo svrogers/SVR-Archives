@@ -27,7 +27,7 @@ const coverUrl = cover ? mediaUrl(cover) : undefined;
 ---
 
 <BaseLayout title={title} description={description}>
-  <p class="small"><a href="/journal/">&laquo; Back to the journal</a></p>
+  <p class="small"><a href="/music/">&laquo; Back to Music</a></p>
 
   <article>
     <h1>{title}</h1>
@@ -39,19 +39,18 @@ const coverUrl = cover ? mediaUrl(cover) : undefined;
 
     {description && <p><em>{description}</em></p>}
 
-    {type === 'audio' && coverUrl && <img class="cover" src={coverUrl} alt={`Cover art for ${title}`} loading="lazy" />}
+    <!-- {type === 'audio' && coverUrl && <img class="cover" src={coverUrl} alt={`Cover art for ${title}`} loading="lazy" />} -->
 
     <Player type={type} src={mediaUrl(media)} title={title} poster={type === 'video' ? coverUrl : undefined} />
 
-    <hr />
+    <!-- <hr />
     <div class="notes">
       <Content />
-    </div>
+    </div> -->
   </article>
 
   <nav class="entry-nav small" aria-label="More entries">
-    <hr />
-    {newer ? <a href={`/journal/${newer.id}/`}>&laquo; Newer: {newer.data.title}</a> : <span />}
-    {older ? <a href={`/journal/${older.id}/`}>Older: {older.data.title} &raquo;</a> : <span />}
+    {newer ? <a href={`/music/${newer.id}/`}>&laquo; Newer: {newer.data.title}</a> : <span />}
+    {older ? <a href={`/music/${older.id}/`}>Older: {older.data.title} &raquo;</a> : <span />}
   </nav>
 </BaseLayout>

@@ -18,17 +18,43 @@ const bucketFile = z
     message: 'Use just the filename in the R2 bucket (e.g. "summer-demo.mp3"), not a URL or a path starting with "/".',
   });
 
-const extensionOf = (file: string) => file.split('.').pop()?.toLowerCase() ?? '';
+/**
+ * An entry date written in UK order: day/month/year, e.g. "17/01/2020".
+ * "-" or "." also work as separators, and the day and month may be one digit.
+ * An ISO date (2020-01-17) is still accepted. Either way the result is
+ * midnight UTC on that day.
+ */
+const ukDate = z.union([z.date(), z.string()]).transform((value, ctx) => {
+  if (value instanceof Date) return value;
+
+  const match = value.trim().match(/^(\d{1,2})[\/.-](\d{1,2})[\/.-](\d{4})$/);
+  if (match) {
+    const [, day, month, year] = match.map(Number);
+    const date = new Date(Date.UTC(year, month - 1, day));
+    // Reject impossible dates such as 31/02/2020, which Date would roll over.
+    if (date.getUTCFullYear() === year && date.getUTCMonth() === month - 1 && date.getUTCDate() === day) {
+      return date;
+    }
+  }
+
+  ctx.addIssue({
+    code: 'custom',
+    message: `"${value}" isn't a valid date. Use day/month/year, e.g. 17/01/2020.`,
+  });
+  return z.NEVER;
+});
+
+const extensionOf =(file: string) => file.split('.').pop()?.toLowerCase() ?? '';
 
 const entries = defineCollection({
   // Every .md file in src/content/entries becomes an entry.
-  // The filename (without .md) is the URL slug: night-bus.md -> /journal/night-bus
+  // The filename (without .md) is the URL slug: night-bus.md -> /music/night-bus
   loader: glob({ pattern: '**/*.md', base: './src/content/entries' }),
   schema: z
     .object({
       title: z.string().min(1),
-      // The date you choose. It is used for sorting, not the file's creation date.
-      date: z.coerce.date(),
+      // The date you choose, as DD/MM/YYYY. It is used for sorting, not the file's creation date.
+      date: ukDate,
       type: z.enum(['audio', 'video']),
       media: bucketFile,
       cover: bucketFile.optional(),

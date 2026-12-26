@@ -31,7 +31,7 @@ function SiteScreen({ src }: { src: string }) {
       <iframe
         className="crt-iframe"
         src={src}
-        title="SVR Archives on the CRT"
+        title="SVR Archives: CRT"
         style={{
           width: VIRTUAL_WIDTH,
           height: size.height,
@@ -77,7 +77,6 @@ function StartScreen({ onStart }: { onStart: () => void }) {
   );
 }
 
-/** Leave the Inception page: back in history if we came from this site, else home. */
 function leaveInception() {
   // Inside a CRT iframe: swap this frame back to the page it came from, without
   // touching history (history.back() here would move the top-level window).
@@ -114,7 +113,7 @@ function GoBackScreen() {
   );
 }
 
-/** Shown instead of the start screen once MAX_INCEPTION_DEPTH TVs are nested. */
+/** Shown once MAX_INCEPTION_DEPTH TVs are nested in inception. */
 function MaxDepthScreen() {
   return (
     <div className="crt-start">

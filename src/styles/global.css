@@ -1,22 +1,15 @@
-/*
- * Music Journal: global styles
- * A deliberately plain, early-2000s personal homepage look.
- * To retheme, change the variables in :root below. Nothing else needs touching.
- */
-
 :root {
-  /* colours */
   --colour-bg: rgb(200, 200, 200, var(--bg-opacity)); /* the page itself */
   --colour-text: #000000;
   --colour-muted: #555555;
   --colour-link: #0000ee;
   --colour-link-visited: #551a8b;
   --colour-link-active: #ee0000;
-  --colour-accent: #000080; /* headings, site name, header bar */
-  --colour-accent-text: #ffffff; /* text on the accent colour */
+  --colour-accent: #000080; 
+  --colour-accent-text: #ffffff; 
   --colour-box-bg: var(
     --colour-bg
-  ); /* background of boxes and pre/code blocks */
+  );
   --colour-border-light: #ffffff;
   --colour-border-dark: #808080;
   --colour-rule: #808080;
@@ -25,17 +18,12 @@
 
   --bg-opacity: 0.9;
 
-  /* type */
   --font: "Times New Roman", "Lora", "Monospace", "Courier New";
-  --font-body: var(--font);
-  --font-ui: var(--font);
-  --font-mono: var(--font);
   --font-size-base: 1rem;
   --font-size-small: 0.85rem;
   --font-size-x-small: 0.6rem;
   --line-height: 1.45;
-
-  /* layout */
+  
   --page-width: 760px;
   --sidebar-width: 200px;
   --gap: 1rem;
@@ -61,7 +49,7 @@ body {
   background: url("../assets/nightSkyCity.jpg");
   background-size: cover;
   color: var(--colour-text);
-  font-family: var(--font-body);
+  font-family: var(--font);
   font-size: var(--font-size-base);
   line-height: var(--line-height);
 }
@@ -79,10 +67,11 @@ body {
 h1,
 h2,
 h3 {
-  font-family: var(--font-ui);
+  font-family: var(--font);
   color: var(--colour-accent);
   line-height: 1.2;
   margin: 1.2em 0 0.5em;
+  font-style: italic;
 }
 
 h1 {
@@ -93,12 +82,6 @@ h2 {
 }
 h3 {
   font-size: 1rem;
-}
-
-h1,
-h2,
-h3 {
-  font-style: italic;
 }
 
 main > h1:first-child,
@@ -115,12 +98,15 @@ ol {
 a {
   color: var(--colour-link);
 }
+
 a:visited {
   color: var(--colour-link-visited);
 }
+
 a:hover {
   text-decoration: none;
 }
+
 a:active {
   color: var(--colour-link-active);
 }
@@ -145,25 +131,6 @@ video {
   height: auto;
 }
 
-code,
-pre {
-  font-family: var(--font-mono);
-}
-
-pre {
-  overflow-x: auto;
-  padding: 0.5em;
-  background: var(--colour-box-bg);
-  border: 1px solid var(--colour-border-dark);
-}
-
-blockquote {
-  margin: 0 0 1em;
-  padding-left: 1em;
-  border-left: 3px solid var(--colour-border-dark);
-  color: var(--colour-muted);
-}
-
 :focus-visible {
   outline: 2px dotted var(--colour-text);
   outline-offset: 2px;
@@ -183,11 +150,6 @@ li::marker {
 
 .icon {
   padding: 0 10px 0;
-}
-
-.tldr-toggle {
-  font-family: var(--font-ui);
-  margin-bottom: 0.5em;
 }
 
 /* ---------- helpers ---------- */
@@ -227,7 +189,7 @@ li::marker {
   padding: 0.4em calc(var(--gap) * 1.5);
   padding-left: 10px;
   background: var(--colour-accent);
-  font-family: var(--font-ui);
+  font-family: var(--font);
 }
 
 .site-header a,
@@ -251,7 +213,7 @@ li::marker {
   padding: 0 0 0 0.5em;
   list-style: none;
   border-bottom: var(--border-width) solid var(--colour-border-dark);
-  font-family: var(--font-ui);
+  font-family: var(--font);
   font-size: var(--font-size-small);
 }
 
@@ -301,9 +263,13 @@ li::marker {
   margin: 0 auto;
 }
 
-.site > .page {
+/* Holds the page box and the cube under it; takes the page's place in .site. */
+.site > .page-column {
   flex: 1 1 auto;
   min-width: 0;
+}
+
+.page-column > .page {
   margin: 0;
 }
 
@@ -343,9 +309,16 @@ li::marker {
 }
 
 .sidebar-section button {
-  font-family: var(--font-ui);
+  font-family: var(--font);
   font-size: var(--font-size-x-small);
   margin-bottom: 0.25em;
+}
+
+.cube-box {
+  display: flex;
+  justify-content: center;
+  background: transparent;
+  margin-top: 1em;
 }
 
 .site-footer {
@@ -365,7 +338,7 @@ li::marker {
 }
 
 .entry-type {
-  font-family: var(--font-mono);
+  font-family: var(--font);
   font-size: var(--font-size-small);
   color: var(--colour-muted);
 }
@@ -376,7 +349,7 @@ li::marker {
 
 .meta {
   color: var(--colour-muted);
-  font-family: var(--font-ui);
+  font-family: var(--font);
 }
 
 .cover {

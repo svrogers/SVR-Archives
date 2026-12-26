@@ -1,4 +1,3 @@
-/** How many CRT iframes may be nested inside each other. */
 export const MAX_INCEPTION_DEPTH = 4;
 
 /** How many frames deep this window is (0 = the real top-level page). */

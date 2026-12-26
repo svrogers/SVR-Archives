@@ -1,8 +1,8 @@
 ---
-title: Coming soon...
-date: 2020-03-09
+title: yday morning
+date: 17/01/2020
 type: audio
-media: example.mp3
+media: yday morning.mp3
 cover: example.jpg
 tags: [example tag]
 description: example desc

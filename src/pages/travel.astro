@@ -1,0 +1,102 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import colombiaFlagIcon from "../assets/flags/co.png";
+import brasilFlagIcon from "../assets/flags/br.png";
+import argentinaFlagIcon from "../assets/flags/ar.png";
+import boliviaFlagIcon from "../assets/flags/bo.png";
+import peruFlagIcon from "../assets/flags/pe.png";
+import mexicoFlagIcon from "../assets/flags/mx.png";
+import chileFlagIcon from "../assets/flags/cl.png";
+import ecuadorFlagIcon from "../assets/flags/ec.png";
+
+const title = 'Travel';
+---
+<BaseLayout title={title} description="Travelling through Latin America over 2025-2026 for 13 months.">
+  <h1>{title}</h1>
+    <p>
+      I love travelling and travelled through Latin America over
+      2025-2026 for 13 months.
+    </p>
+
+    <!-- <p style="text-align: center;">
+  <b>Colombia → Brasil → Argentina → Bolivia → Peru → Mexico → Ecuador → Peru → Chile</b>
+</p> -->
+
+    <div style="display: flex; justify-content: center; align-items: flex-start; gap: 1.5rem; flex-wrap: wrap; text-align: center;">
+      <div style="display: flex; flex-direction: column; align-items: center;">
+        <b>Colombia</b>
+        <img class="flag-icon" src={colombiaFlagIcon.src} width={colombiaFlagIcon.width} height={colombiaFlagIcon.height} alt="Colombia" />
+      </div>
+      <p>→</p>
+      <div style="display: flex; flex-direction: column; align-items: center;">
+        <b>Brasil</b>
+        <img class="flag-icon" src={brasilFlagIcon.src} width={brasilFlagIcon.width} height={brasilFlagIcon.height} alt="Brasil" />
+      </div>
+      <p>→</p>
+      <div style="display: flex; flex-direction: column; align-items: center;">
+        <b>Argentina</b>
+        <img class="flag-icon" src={argentinaFlagIcon.src} width={argentinaFlagIcon.width} height={argentinaFlagIcon.height} alt="Argentina" />
+      </div>
+      <p>→</p>
+      <div style="display: flex; flex-direction: column; align-items: center;">
+        <b>Bolivia</b>
+        <img class="flag-icon" src={boliviaFlagIcon.src} width={boliviaFlagIcon.width} height={boliviaFlagIcon.height} alt="Bolivia" />
+      </div>
+      <p>→</p>
+      <div style="display: flex; flex-direction: column; align-items: center;">
+        <b>Peru</b>
+        <img class="flag-icon" src={peruFlagIcon.src} width={peruFlagIcon.width} height={peruFlagIcon.height} alt="Peru" />
+      </div>
+      <p>→</p>
+      <div style="display: flex; flex-direction: column; align-items: center;">
+        <b>Mexico</b>
+        <img class="flag-icon" src={mexicoFlagIcon.src} width={mexicoFlagIcon.width} height={mexicoFlagIcon.height} alt="Mexico" />
+      </div>
+      <p>→</p>
+      <div style="display: flex; flex-direction: column; align-items: center;">
+        <b>Ecuador</b>
+        <img class="flag-icon" src={ecuadorFlagIcon.src} width={ecuadorFlagIcon.width} height={ecuadorFlagIcon.height} alt="Ecuador" />
+      </div>
+      <p>→</p>
+      <div style="display: flex; flex-direction: column; align-items: center;">
+        <b>Peru</b>
+        <img class="flag-icon" src={peruFlagIcon.src} width={peruFlagIcon.width} height={peruFlagIcon.height} alt="Peru" />
+      </div>
+      <p>→</p>
+      <div style="display: flex; flex-direction: column; align-items: center;">
+        <b>Chile</b>
+        <img class="flag-icon" src={chileFlagIcon.src} width={chileFlagIcon.width} height={chileFlagIcon.height} alt="Chile" />
+      </div>
+    </div>
+    <br />
+    <p>
+      I've seen so many different places and terrains, met people from all
+      around the world, and volunteered in lots of different organisations.
+    </p>
+    <p>
+      My proudest achievments during the trip are:
+      <ul>
+        <li>
+          Hiking an 8 day, fully self-guided trek through the Huayhuash trail
+          around 4000-5000m above sea level - carrying everything on my own back
+          ~ around 22kg.
+        </li>
+        <li>
+          Summitting a 6,088m mountain in Bolvia, Huayna Potosi. Learning to use
+          crampons and ice picks.
+        </li>
+        <li>
+          Living 4 days on a cargo boat travelling into the Amazon, from
+          Yurumaguas to Iquitos, sleeping in hammocks.
+        </li>
+        <li>
+          Reaching a solid level of conversational Spanish, even understanding
+          the Chileno country accent. I'd go days only speaking Spanish.
+        </li>
+        <li>
+          Reaching a solid beginner level in Brasillian Portuguese. I could
+          understand and have decent conversations.
+        </li>
+      </ul>
+    </p>
+</BaseLayout>

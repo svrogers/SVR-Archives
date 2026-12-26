@@ -20,7 +20,7 @@ export function groupByYear(entries: Entry[]): { year: number; entries: Entry[] 
   return groups;
 }
 
-// Frontmatter dates like 2019-06-14 are read as midnight UTC, so format in UTC
+// Frontmatter dates are read as midnight UTC, so format in UTC
 // to avoid showing the previous day in time zones behind UTC.
 const longDate = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 
@@ -28,7 +28,6 @@ export function formatDate(date: Date): string {
   return longDate.format(date);
 }
 
-/** YYYY-MM-DD, for <time datetime="..."> */
 export function isoDate(date: Date): string {
   return date.toISOString().slice(0, 10);
 }

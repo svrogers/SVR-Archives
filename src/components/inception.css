@@ -14,7 +14,6 @@ body:has(.inception) {
   justify-content: center;
 }
 
-/* The TV is square: make it as big as the viewport allows in both directions. */
 .inception .crt-pic {
   width: min(100vw, 100svh);
   max-width: none;
@@ -80,7 +79,7 @@ body:has(.inception) {
   }
 }
 
-/* ---------- site iframe ---------- */
+/* ---------- iframe ---------- */
 
 .crt-iframe-wrap {
   position: absolute;

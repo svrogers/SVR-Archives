@@ -2,11 +2,18 @@
 import "../styles/global.css";
 import RandomFact from "../components/RandomFact.astro";
 import FaveMusic from "../components/FaveMusic.astro";
+import CssCube from "../components/CssCube.astro";
+// The browser-tab icon keeps the multi-size .ico.
 import favicon from "../assets/icons/favicon.ico";
-import wipIcon from "../assets/icons/imageres_1403.ico";
-import cdIcon from "../assets/icons/shell32_228.ico";
-import infoIcon from "../assets/icons/shell32_16783.ico";
-import starIcon from "../assets/icons/shell32_44.ico";
+// Icons drawn on the page: small single-size PNGs, imported with ?inline so
+// they're written into the HTML as data URIs. They then draw with the page on
+// every load, with no separate file to fetch and decode.
+import siteIcon from "../assets/icons/png/favicon.png?inline";
+import wipIcon from "../assets/icons/png/imageres_1403.png?inline";
+import cdIcon from "../assets/icons/shell32_228.ico?inline";
+import infoIcon from "../assets/icons/png/shell32_16783.png?inline";
+import starIcon from "../assets/icons/png/shell32_44.png?inline";
+import globeIcon from "../assets/icons/png/shell32_14.png?inline";
 
 interface Props {
   /** Page title; the site name is appended. */
@@ -21,15 +28,20 @@ const {
 } = Astro.props;
 const fullTitle = title ? `${title} | ${SITE_NAME}` : SITE_NAME;
 
-const nav = [
+interface NavItem {
+  href: string;
+  label: string;
+  icon?: string;
+  className?: string;
+}
+
+const nav: NavItem[] = [
   { href: "/", label: "Home" },
   { href: "/music/", label: "Music", icon: cdIcon },
+  { href: "/travel/", label: "Travel", icon: globeIcon },
+  { href: "/inception/", label: "Inception", icon: siteIcon, className: "inception-tab" },
   { href: "/about/", label: "About", icon: infoIcon },
 ];
-
-// The Inception tab (the CRT page) is always shown. At MAX_INCEPTION_DEPTH the
-// Inception page itself shows a "maximum depth" screen instead of another TV.
-const inceptionTab = { href: "/inception/", label: "Inception", icon: favicon };
 
 const current = Astro.url.pathname;
 const isCurrent = (href: string) =>
@@ -73,33 +85,27 @@ const isCurrent = (href: string) =>
       <aside class="sidebar" aria-label="Sidebar">
         <section class="sidebar-section">
           <h2>
-            <img
-              src={starIcon}
-              alt=""
-              style="width: 12px; height: auto; padding: 0 0 0 0"
-            />
+            <img src={starIcon} alt="" width="12" height="12" />
             Fave music right now
           </h2>
           <FaveMusic />
         </section>
         <section class="sidebar-section">
           <h2>
-            <img
-              src={starIcon}
-              alt=""
-              style="width: 12px; height: auto; padding: 0 0 0 0"
-            />
+            <img src={starIcon} alt="" width="12" height="12" />
             Fave Facts
           </h2>
           <RandomFact />
         </section>
       </aside>
 
+      <!-- The page box with the cube directly underneath it. -->
+      <div class="page-column">
       <div class="page">
         <header class="site-header">
           <div style=" display: flex; flex-direction: row; justify-content: center;">
             <a class="site-name" href="/">
-              <img src={favicon} alt="" style="width: 16px; height: auto;" />
+              <img src={siteIcon} alt="" width="16" height="16" />
               {"   " + SITE_NAME}
             </a>
           </div>
@@ -108,39 +114,20 @@ const isCurrent = (href: string) =>
         <nav class="tabs" aria-label="Main">
           <ul id="main-tabs">
             {nav.map((item) => (
-              <li>
+              <li class={item.className}>
                 <div style=" display: flex; flex-direction: row; justify-content: center;">
                   <a
                     href={item.href}
                     aria-current={isCurrent(item.href) ? "page" : undefined}
                   >
                     {item.icon && (
-                      <img
-                        src={item.icon}
-                        alt=""
-                        style="width: 12px; height: auto;"
-                      />
+                      <img src={item.icon} alt="" width="12" height="12" />
                     )}
                     {"  " + item.label}
                   </a>
                 </div>
               </li>
             ))}
-            <li class="inception-tab">
-              <div style=" display: flex; flex-direction: row; justify-content: center;">
-                <a
-                  href={inceptionTab.href}
-                  aria-current={isCurrent(inceptionTab.href) ? "page" : undefined}
-                >
-                  <img
-                    src={inceptionTab.icon}
-                    alt=""
-                    style="width: 12px; height: auto;"
-                  />
-                  {"  " + inceptionTab.label}
-                </a>
-              </div>
-            </li>
           </ul>
         </nav>
 
@@ -150,8 +137,13 @@ const isCurrent = (href: string) =>
 
         <footer class="site-footer small">
           <hr />
-          2026 {SITE_NAME}. WIP. <img src={wipIcon} style="width: 10px;" />
+          2026 {SITE_NAME}. WIP. <img src={wipIcon} alt="" width="10" height="10" />
         </footer>
+      </div>
+
+      <div class="cube-box" aria-hidden="true">
+        <CssCube size={100} />
+      </div>
       </div>
     </div>
   </body>

@@ -1,0 +1,142 @@
+---
+/**
+ * A spinning wireframe cube in pure CSS: no JavaScript framework, no WebGL.
+ * It draws the instant the page arrives.
+ *
+ * A tiny inline script offsets the animations by the current time, so the spin
+ * carries on where it was when you move to another page instead of restarting.
+ *
+ * The numbers match the old three.js cube (box.tsx): a 1-unit cube seen by a
+ * 50° camera 2 units away, raised 0.4 units, so it is viewed slightly from above.
+ */
+interface Props {
+  /** Width and height of the box the cube sits in, in px. */
+  size?: number;
+  /** Edge colour. */
+  colour?: string;
+  /** Edge thickness, in px. */
+  edgeWidth?: number;
+  /** Seconds for one full turn around the vertical axis. */
+  ySeconds?: number;
+  /** Seconds for one full turn around the horizontal axis. */
+  xSeconds?: number;
+  /** Reverse the turn around the vertical axis. */
+  reverseY?: boolean;
+  /** Reverse the turn around the horizontal axis. */
+  reverseX?: boolean;
+  /** View the cube from slightly below instead of slightly above. */
+  fromBelow?: boolean;
+}
+
+const {
+  size = 100,
+  colour = "white",
+  edgeWidth = 4,
+  // Same speeds as box.tsx: rotation.y = t/2000 and rotation.x = t/10000 radians per ms.
+  ySeconds = 2 * Math.PI * 2,
+  xSeconds = 2 * Math.PI * 10,
+  reverseY = false,
+  reverseX = false,
+  fromBelow = false,
+} = Astro.props;
+
+const vars = [
+  `--size: ${size}px`,
+  `--colour: ${colour}`,
+  `--edge: ${edgeWidth}px`,
+  `--y-time: ${ySeconds}s`,
+  `--x-time: ${xSeconds}s`,
+  `--y-dir: ${reverseY ? "reverse" : "normal"}`,
+  `--x-dir: ${reverseX ? "reverse" : "normal"}`,
+  `--view: ${fromBelow ? -1 : 1}`,
+].join("; ");
+---
+
+<div class="css-cube" style={vars} aria-hidden="true">
+  <div class="spin-x">
+    <div class="spin-y">
+      <div class="face front"></div>
+      <div class="face back"></div>
+      <div class="face right"></div>
+      <div class="face left"></div>
+      <div class="face top"></div>
+      <div class="face bottom"></div>
+    </div>
+  </div>
+</div>
+<script is:inline>
+  (function () {
+    var cube = document.currentScript.previousElementSibling;
+    var now = Date.now();
+    cube.querySelectorAll(".spin-x, .spin-y").forEach(function (el) {
+      var seconds = parseFloat(getComputedStyle(el).animationDuration) || 0;
+      if (seconds > 0) el.style.animationDelay = -(now % (seconds * 1000)) + "ms";
+    });
+  })();
+</script>
+
+<style>
+  .css-cube {
+    /* 50 degs vertical field of view at 2 units: the view is 1.865 units tall. */
+    --unit: calc(var(--size) / 1.865);
+    --half: calc(var(--unit) / 2);
+
+    width: var(--size);
+    height: var(--size);
+    perspective: calc(var(--unit) * 2);
+    display: grid;
+    place-items: center;
+    pointer-events: none;
+  }
+
+  .spin-x,
+  .spin-y {
+    width: var(--unit);
+    height: var(--unit);
+    transform-style: preserve-3d;
+  }
+
+  .spin-x {
+    /* the camera is 0.4 units above (or below) centre, looking straight ahead,
+       so the cube sits that far below (or above) the middle of the view. */
+    translate: 0 calc(var(--unit) * 0.4 * var(--view));
+    animation: css-cube-spin-x var(--x-time) linear infinite var(--x-dir);
+  }
+
+  .spin-y {
+    animation: css-cube-spin-y var(--y-time) linear infinite var(--y-dir);
+  }
+
+  .face {
+    position: absolute;
+    inset: 0;
+    border: var(--edge) solid var(--colour);
+    background: transparent;
+    /* Keep the far edges visible through the empty faces. */
+    backface-visibility: visible;
+  }
+
+  .front  { transform: translateZ(var(--half)); }
+  .back   { transform: rotateY(180deg) translateZ(var(--half)); }
+  .right  { transform: rotateY(90deg) translateZ(var(--half)); }
+  .left   { transform: rotateY(-90deg) translateZ(var(--half)); }
+  .top    { transform: rotateX(90deg) translateZ(var(--half)); }
+  .bottom { transform: rotateX(-90deg) translateZ(var(--half)); }
+
+  @keyframes css-cube-spin-x {
+    from { rotate: x 0deg; }
+    to   { rotate: x -360deg; }
+  }
+
+  @keyframes css-cube-spin-y {
+    from { transform: rotateY(0deg); }
+    to   { transform: rotateY(360deg); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .spin-x,
+    .spin-y {
+      animation-play-state: paused;
+    }
+  }
+</style>
