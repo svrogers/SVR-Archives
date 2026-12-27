@@ -6,6 +6,8 @@
   --colour-link-visited: #551a8b;
   --colour-link-active: #ee0000;
   --colour-accent: #000080; 
+  /* --colour-accent: #22016a;  */
+  /* --colour-accent: #002c3a;  */
   --colour-accent-text: #ffffff; 
   --colour-box-bg: var(
     --colour-bg
@@ -253,7 +255,6 @@ li::marker {
 
 /* ---------- sidebar layout ---------- */
 
-/* The sidebar sits outside the page panel, on the background, as separate islands. */
 .site {
   display: flex;
   justify-content: center;
@@ -263,7 +264,6 @@ li::marker {
   margin: 0 auto;
 }
 
-/* Holds the page box and the cube under it; takes the page's place in .site. */
 .site > .page-column {
   flex: 1 1 auto;
   min-width: 0;

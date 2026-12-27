@@ -45,7 +45,7 @@ src/
 
 ## Adding an entry
 
-1. Upload the media file (and an optional cover image) to R2. See [Uploading media to R2](#uploading-media-to-r2).
+1. **Audio:** put the full song in your songs folder (`SONGS_DIR`); you'll upload only a snippet of it in step 4. See [Snippets](#snippets). **Video:** upload the file to R2. Either way, upload an optional cover image to R2. See [Uploading media to R2](#uploading-media-to-r2).
 2. Create a Markdown file in `src/content/entries/`. The filename becomes the URL: `late-night-idea.md` becomes `/journal/late-night-idea/`. Use lowercase letters, numbers and hyphens.
 3. Fill in the frontmatter and write your notes below it:
 
@@ -54,7 +54,10 @@ src/
 title: Late Night Idea
 date: 2017-09-03
 type: audio                  # audio or video
-media: late-night-idea.mp3   # filename in the R2 bucket
+media: late-night-idea.mp3   # audio: song filename in SONGS_DIR. video: filename in R2
+snippet:                     # audio only: the part the site plays
+  start: 1:20                #   seconds (80) or m:ss (1:20)
+  length: 30                 #   seconds
 cover: late-night-idea.jpg   # optional
 tags: [demo, lo-fi]          # optional
 description: A one-line summary for lists and previews.   # optional, max 280 characters
@@ -72,6 +75,26 @@ Notes:
 - The build checks every entry. A missing title, a full URL in `media`, or a `.mp4` file on an `audio` entry stops the build with a message that names the file and field.
 - For audio entries, `cover` is shown above the player. For video entries it is the poster frame shown before playback.
 - Audio uses MP3, M4A, AAC, OGG, WAV or FLAC. Video uses MP4, M4V, WebM or MOV. MP3 and H.264 MP4 play in every browser.
+
+## Snippets
+
+The site only ever plays a snippet of each song. Full songs stay on your machine and are never uploaded.
+
+`npm run snippets` reads every audio entry, finds its song in `SONGS_DIR`, and checks the snippet points: the start can't be below 0, the length must be above 0, and the snippet must end before the song does. It then cuts each snippet with ffmpeg (128 kbps MP3, short fade in and out) and uploads it to `snippets/<song name>.mp3` in the bucket, which is where the entry page looks for it. Songs without an entry are ignored. If any entry has a problem, it lists them all and uploads nothing.
+
+```sh
+npm run snippets -- --dry-run   # check and cut into .snippets/ to listen to; upload nothing
+npm run snippets                # upload new or changed snippets
+npm run snippets -- --force     # re-upload every snippet
+```
+
+A snippet is only re-uploaded when its song file or snippet points change, so running it often is cheap.
+
+Setup, once:
+
+1. Install [ffmpeg](https://ffmpeg.org/download.html) (it includes ffprobe) and make sure `ffmpeg -version` works in a terminal.
+2. In the Cloudflare dashboard, open **R2 → Manage API tokens** and create a token with **Object Read & Write** on this bucket only.
+3. Add `SONGS_DIR` and the four `R2_` values to `.env` (see `.env.example`). They're only used by this script, never by the site or Cloudflare Pages.
 
 ## Uploading media to R2
 

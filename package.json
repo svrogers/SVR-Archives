@@ -8,7 +8,8 @@
     "check": "astro check",
     "build": "astro build",
     "preview": "astro preview",
-    "astro": "astro"
+    "astro": "astro",
+    "snippets": "node --env-file-if-exists=.env scripts/snippets.ts"
   },
   "dependencies": {
     "@astrojs/react": "^7.1.10",
@@ -26,7 +27,10 @@
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
+    "@aws-sdk/client-s3": "^3.1197.0",
+    "@types/node": "^24.19.5",
     "@types/three": "^0.187.0",
-    "typescript": "^6.0.3"
+    "typescript": "^6.0.3",
+    "yaml": "^2.9.1"
   }
 }

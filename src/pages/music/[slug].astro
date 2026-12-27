@@ -4,6 +4,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import Player from '../../components/Player.astro';
 import { formatDate, getSortedEntries, isoDate, type Entry } from '../../lib/entries';
 import { mediaUrl } from '../../lib/media';
+import { snippetKey } from '../../lib/snippet';
 
 // One static page per entry, built at deploy time.
 export async function getStaticPaths() {
@@ -24,6 +25,8 @@ const { entry, newer, older } = Astro.props;
 const { title, date, type, media, cover, tags, description } = entry.data;
 const { Content } = await render(entry);
 const coverUrl = cover ? mediaUrl(cover) : undefined;
+// Audio plays only its snippet; the full song never leaves your machine.
+const playUrl = type === 'audio' ? mediaUrl(snippetKey(media)) : mediaUrl(media);
 ---
 
 <BaseLayout title={title} description={description}>
@@ -41,7 +44,7 @@ const coverUrl = cover ? mediaUrl(cover) : undefined;
 
     <!-- {type === 'audio' && coverUrl && <img class="cover" src={coverUrl} alt={`Cover art for ${title}`} loading="lazy" />} -->
 
-    <Player type={type} src={mediaUrl(media)} title={title} poster={type === 'video' ? coverUrl : undefined} />
+    <Player type={type} src={playUrl} title={title} poster={type === 'video' ? coverUrl : undefined} />
 
     <!-- <hr />
     <div class="notes">

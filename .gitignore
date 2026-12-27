@@ -17,3 +17,6 @@ Thumbs.db
 
 # Cloudflare
 .wrangler/
+
+# local snippet cuts made by `npm run snippets`
+.snippets/
